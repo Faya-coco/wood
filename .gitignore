@@ -1,0 +1,6 @@
+*
+!.gitignore
+!demo/
+!demo/**
+/demo/cli_demo.py
+/demo/README.md

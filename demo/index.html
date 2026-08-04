@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>建材家居 AI 销售助手 · 作业演示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <div>
+        <h1>建材家居 AI 销售助手</h1>
+        <p>客户留言 → 线索识别 → 需求问诊 → 三档方案 → 报价 → 风险检查 → 跟进</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="resetBtn" class="ghost-btn" type="button">重置</button>
+      <button id="printBtn" class="ghost-btn" type="button">打印演示</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="input-panel">
+      <h2>客户留言输入</h2>
+      <label for="messageInput">留言内容</label>
+      <textarea id="messageInput" rows="6" spellcheck="false">我家105平三房，正在做水电，想看看瓷砖和卫浴，预算5-8万，下个月硬装要结束。</textarea>
+
+      <label for="sourceSelect">来源渠道</label>
+      <select id="sourceSelect">
+        <option value="">自动识别</option>
+        <option>小区社群</option>
+        <option>短视频评论</option>
+        <option>私信</option>
+        <option>门店</option>
+        <option>设计师转介绍</option>
+        <option>老客转介绍</option>
+      </select>
+
+      <div class="sample-label">示例留言</div>
+      <div class="sample-buttons">
+        <button class="sample-btn" type="button" data-sample="A">A 级样例</button>
+        <button class="sample-btn" type="button" data-sample="B">B 级样例</button>
+        <button class="sample-btn" type="button" data-sample="C">C 级样例</button>
+        <button class="sample-btn" type="button" data-sample="D">待补充样例</button>
+      </div>
+
+      <button id="runBtn" class="primary-btn" type="button">运行工作流</button>
+
+      <div class="data-note">
+        <strong>数据说明</strong>
+        <span>本演示使用拟真教学样例数据，价格和库存均来自内置知识库，输出需人工校验。</span>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <nav class="tabs" aria-label="视图切换">
+        <button class="tab-btn active" type="button" data-tab="workflow">工作流</button>
+        <button class="tab-btn" type="button" data-tab="knowledge">知识库</button>
+        <button class="tab-btn" type="button" data-tab="cases">案例库</button>
+      </nav>
+
+      <div id="workflowTab" class="tab-panel active">
+        <div id="inputSummary" class="summary-strip"></div>
+        <div class="step-grid">
+          <section class="step-card" id="step-lead">
+            <div class="step-head"><span class="step-no">01</span><h3>线索识别</h3><span class="status" id="leadStatus">待运行</span></div>
+            <div class="step-body" id="leadBody"><p class="placeholder">运行工作流后生成结构化线索。</p></div>
+          </section>
+          <section class="step-card" id="step-inquiry">
+            <div class="step-head"><span class="step-no">02</span><h3>需求问诊</h3><span class="status" id="inquiryStatus">待运行</span></div>
+            <div class="step-body" id="inquiryBody"><p class="placeholder">运行工作流后生成六维问诊表。</p></div>
+          </section>
+          <section class="step-card" id="step-recommend">
+            <div class="step-head"><span class="step-no">03</span><h3>三档方案推荐</h3><span class="status" id="recommendStatus">待运行</span></div>
+            <div class="step-body" id="recommendBody"><p class="placeholder">运行工作流后生成三档方案。</p></div>
+          </section>
+          <section class="step-card" id="step-quote">
+            <div class="step-head"><span class="step-no">04</span><h3>报价生成</h3><span class="status" id="quoteStatus">待运行</span></div>
+            <div class="step-body" id="quoteBody"><p class="placeholder">运行工作流后生成客户版报价单。</p></div>
+          </section>
+          <section class="step-card" id="step-risk">
+            <div class="step-head"><span class="step-no">05</span><h3>风险检查</h3><span class="status" id="riskStatus">待运行</span></div>
+            <div class="step-body" id="riskBody"><p class="placeholder">运行工作流后生成内部版风险清单。</p></div>
+          </section>
+          <section class="step-card" id="step-follow">
+            <div class="step-head"><span class="step-no">06</span><h3>跟进处理</h3><span class="status" id="followStatus">待运行</span></div>
+            <div class="step-body" id="followBody"><p class="placeholder">运行工作流后生成下一步动作与话术。</p></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="knowledgeTab" class="tab-panel">
+        <section class="kb-section">
+          <h2>产品知识库</h2>
+          <div class="table-scroll"><table id="productTable"></table></div>
+        </section>
+        <section class="kb-section">
+          <h2>价格与优惠规则</h2>
+          <div class="table-scroll"><table id="priceTable"></table></div>
+        </section>
+        <section class="kb-section">
+          <h2>库存与毛利底线</h2>
+          <div class="table-scroll"><table id="inventoryTable"></table></div>
+        </section>
+      </div>
+
+      <div id="casesTab" class="tab-panel">
+        <section class="kb-section">
+          <h2>客户留言样例</h2>
+          <div id="messageList"></div>
+        </section>
+        <section class="kb-section">
+          <h2>成交与丢单案例</h2>
+          <div id="caseList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    拟真教学样例数据 · 馨居建材家居体验馆（虚构） · 正式使用前请替换为门店真实资料
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
